@@ -8,10 +8,10 @@ const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(',')
   : [];
 
+  
 app.use((req, res, next) => {
   const origin = req.headers.origin;
   
-  // Jika origin request terdaftar di allowedOrigins, izinkan akses
   if (allowedOrigins.includes(origin)) {
     res.header('Access-Control-Allow-Origin', origin);
   }
