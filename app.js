@@ -8,7 +8,7 @@ const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(',')
   : [];
 
-  
+
 app.use((req, res, next) => {
   const origin = req.headers.origin;
   
@@ -23,6 +23,10 @@ app.use((req, res, next) => {
     return res.sendStatus(200);
   }
   next();
+});
+
+app.get('/api/health', (req, res) => {
+  res.sendStatus(200);
 });
 
 app.use('/api', userRoutes);
